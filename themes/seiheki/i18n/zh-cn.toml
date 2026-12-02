@@ -6,3 +6,15 @@
 
 [reading-time]
   other = "分钟阅读"
+
+[pagination-previous]
+  other = "上一页"
+
+[pagination-next]
+  other = "下一页"
+
+[pagination-page]
+  other = "第 {{ .current }} 页，共 {{ .total }} 页"
+
+[pagination-nav]
+  other = "文章分页"

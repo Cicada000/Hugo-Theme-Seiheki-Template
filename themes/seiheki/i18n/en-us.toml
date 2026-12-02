@@ -6,3 +6,15 @@
 
 [reading-time]
   other = "minute read"
+
+[pagination-previous]
+  other = "Previous"
+
+[pagination-next]
+  other = "Next"
+
+[pagination-page]
+  other = "Page {{ .current }} of {{ .total }}"
+
+[pagination-nav]
+  other = "Post pagination"

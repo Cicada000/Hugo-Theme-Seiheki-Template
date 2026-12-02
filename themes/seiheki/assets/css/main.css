@@ -450,6 +450,11 @@ a:hover {
 
 .index-post {
     background-color: transparent;
+    margin-bottom: 1rem;
+}
+
+.pagination-page-count {
+    display: block;
 }
 
 .index-summary {

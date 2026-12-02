@@ -1,31 +1,27 @@
-{{ define "main"}}
-<body>
+{{ define "main" }}
     {{ $paginator := .Paginate (where .Site.RegularPages "Type" "post") .Site.Params.paginate }}
     {{ range $paginator.Pages }}
-    <div class="index-post">
+    <article class="index-post">
         <a class="post-link" href="{{ .Permalink }}">{{ .Title }}</a>
         {{ if .Params.description }}
-            <p>{{ .Params.description }}</p>
+            <p class="index-summary">{{ .Params.description }}</p>
         {{ else }}
-            <p>{{ .Summary | plainify | truncate 100 }}</p>
+            <p class="index-summary">{{ .Summary | plainify | truncate 100 }}</p>
         {{ end }}
-    </div>
-    <br>
+    </article>
     {{ end }}
 
     {{ if gt $paginator.TotalPages 1 }}
-    <nav class="pagination">
+    <nav class="pagination" aria-label="{{ i18n "pagination-nav" }}">
         {{ if $paginator.HasPrev }}
-        <i class="ri-arrow-left-line page-arrow"></i>
-        <a href="{{ $paginator.Prev.URL }}">Prev</a>
+        <i class="ri-arrow-left-line page-arrow" aria-hidden="true"></i>
+        <a href="{{ $paginator.Prev.URL }}">{{ i18n "pagination-previous" }}</a>
         {{ end }}
         {{ if $paginator.HasNext }}
-        <a href="{{ $paginator.Next.URL }}">Next</a>
-        <i class="ri-arrow-right-line page-arrow"></i>
+        <a href="{{ $paginator.Next.URL }}">{{ i18n "pagination-next" }}</a>
+        <i class="ri-arrow-right-line page-arrow" aria-hidden="true"></i>
         {{ end }}
-        <br>
-        <span>Page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+        <span class="pagination-page-count">{{ i18n "pagination-page" (dict "current" $paginator.PageNumber "total" $paginator.TotalPages) }}</span>
     </nav>
     {{ end }}
-</body>
 {{ end }}
